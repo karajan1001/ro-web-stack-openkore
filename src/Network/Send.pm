@@ -1086,12 +1086,9 @@ sub sendFriendListReply {
 
 sub sendFriendRequest {
 	my ($self, $name) = @_;
-	my $binName = stringToBytes($name);
-	$binName = substr($binName, 0, 24) if (length($binName) > 24);
-	$binName = $binName . chr(0) x (24 - length($binName));
 	$self->sendToServer($self->reconstruct({
 		switch => 'friend_request',
-		username => $binName,
+		username => pack('Z24', stringToBytes($name, 23)),
 
 	}));
 	debug "Sent Request to be a friend: $name\n", "sendPacket";
@@ -1113,7 +1110,7 @@ sub sendPartyJoinRequestByName
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'party_join_request_by_name',
-		partyName => stringToBytes ($name),
+		partyName => stringToBytes($name, 23),
 	}));
 
 	debug "Sent Request Join Party (by name): $name\n", "sendPacket", 2;
@@ -2140,7 +2137,7 @@ sub sendChatRoomBestow {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'chat_room_bestow',
-		name => stringToBytes($name),
+		name => stringToBytes($name, 23),
 
 		# There are two roles:
 		# 	0 means 'admin'
@@ -2164,7 +2161,7 @@ sub sendChatRoomKick {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'chat_room_kick',
-		name => stringToBytes($name),
+		name => stringToBytes($name, 23),
 	}));
 
 	debug "Sent Chat Room Kick: $name\n", "sendPacket", 2;
@@ -2279,7 +2276,7 @@ sub sendPartyKick {
 	$self->sendToServer($self->reconstruct({
 		switch => 'party_kick',
 		ID => $ID,
-		name => stringToBytes($name),
+		name => stringToBytes($name, 23),
 	}));
 
 	debug "Sent Party Kick: ".getHex($ID).", $name\n", "sendPacket", 2;
@@ -2498,7 +2495,7 @@ sub sendHomunculusName {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'homunculus_name',
-		name => stringToBytes($name),
+		name => stringToBytes($name, 23),
 	}));
 
 	debug "Sent Homunculus Rename: $name\n", "sendPacket", 2;
@@ -2538,7 +2535,7 @@ sub sendGuildCreate {
 	$self->sendToServer($self->reconstruct({
 		switch => 'guild_create',
 		charID => $charID,
-		guildName => stringToBytes($name),
+		guildName => stringToBytes($name, 23),
 	}));
 
 	debug "Sent Guild Create: $name\n", "sendPacket", 2;
@@ -2645,7 +2642,7 @@ sub sendPetName {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'pet_name',
-		name => stringToBytes($name),
+		name => stringToBytes($name, 23),
 	}));
 
 	debug "Sent Pet Rename: $name\n", "sendPacket", 2;

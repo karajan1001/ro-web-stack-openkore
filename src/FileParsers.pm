@@ -1128,11 +1128,10 @@ sub parsePortalsAirship {
 sub parsePortalsLOS {
 	my $file = shift;
 	my $r_hash = shift;
+	my $reader = Utils::TextReader->new($file, { process_includes => 0, hide_comments => 0 });
 	undef %{$r_hash};
-	my $key;
-	open FILE, "<", $file;
-	foreach (<FILE>) {
-		s/\x{FEFF}//g;
+	while (!$reader->eof()) {
+		local $_ = $reader->readLine();
 		next if (/^#/);
 		s/[\r\n]//g;
 		s/\s+/ /g;
@@ -1147,7 +1146,6 @@ sub parsePortalsLOS {
 			}
 		}
 	}
-	close FILE;
 	return 1;
 }
 
@@ -1376,12 +1374,12 @@ sub parseSectionedFile {
 sub parseSkillsSPLUT {
 	my $file = shift;
 	my $r_hash = shift;
+	my $reader = Utils::TextReader->new($file, { process_includes => 0, hide_comments => 0 });
 	undef %{$r_hash};
 	my $ID;
-	my $i;
-	$i = 1;
-	open(FILE, "< $file");
-	foreach (<FILE>) {
+	my $i = 1;
+	while (!$reader->eof()) {
+		local $_ = $reader->readLine();
 		if (/^\@/) {
 			undef $ID;
 			$i = 1;
@@ -1391,7 +1389,6 @@ sub parseSkillsSPLUT {
 			($$r_hash{$ID}{$i++}) = /(\d+)#/;
 		}
 	}
-	close FILE;
 	return 1;
 }
 
@@ -1549,11 +1546,11 @@ sub parseTimeouts {
 sub parseWaypoint {
 	my $file = shift;
 	my $r_array = shift;
+	my $reader = Utils::TextReader->new($file, { process_includes => 0, hide_comments => 0 });
 	@{$r_array} = ();
 
-	open FILE, "< $file";
-	foreach (<FILE>) {
-		s/\x{FEFF}//g;
+	while (!$reader->eof()) {
+		local $_ = $reader->readLine();
 		next if (/^#/ || /^$/);
 		s/[\r\n]//g;
 
@@ -1565,7 +1562,6 @@ sub parseWaypoint {
 		);
 		push @{$r_array}, \%point;
 	}
-	close FILE;
 	return 1;
 }
 

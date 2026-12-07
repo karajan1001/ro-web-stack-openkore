@@ -1,0 +1,21 @@
+--------------------------------------------------------------------------------------------------------
+* card rename.pl:
+Routine to rename the images of the cards to their respective ID
+
+1 - Copy all files from the GRF folder cardbmp and file num2cardillustnametable.txt
+2 - Copy this file to PL where are these files and run it
+
+* card sql.pl:
+Routine to generate a SQL with ID - Prefix the cards
+
+3 - Copy this file to PL where are these files and run it
+
+--------------------------------------------------------------------------------------------------------
+* act rename.pl:
+Routine to rename the files ACTs to their respective ID
+TODO: A portion of the files are not renamed successfully!
+
+1 - Copy all files from the GRF "data\sprite\아이템\" (아이템 = ¾ÆÀÌÅÛ) in a folder
+2 - Copy all files from the GRF "data\sprite\악세사리\" (악세사리 = ¾Ç¼¼»ç¸®) in a folder
+3 - Copy the file from the GRF "idnum2itemresnametable.txt" in a folder
+4 - Copy this file to PL where are a folder and run it

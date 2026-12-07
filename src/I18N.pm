@@ -37,6 +37,7 @@ sub bytesToString {
 # Encode UTF-8 packet text, retaining a complete character prefix if bounded.
 sub stringToBytes {
 	my ($string, $byteLimit) = @_;
+	return '' if defined $byteLimit && $byteLimit <= 0;
 	my $bytes = encode('UTF-8', $string, FB_CROAK | LEAVE_SRC);
 	return $bytes unless defined $byteLimit && length($bytes) > $byteLimit;
 

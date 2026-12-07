@@ -225,16 +225,16 @@ sub createParty {
     );
 
     if ($resp->is_success) {
-       
-        my $data = decode_json($resp->content);
-        if ($data && $data->{Type} == 1) {
+        my $data = eval { decode_json($resp->content) };
+        $data = {} unless ref $data eq 'HASH';
+        if (($data->{Type} // 0) == 1) {
             message TF("[AdventureAgency] Party created successfully on Adventure Agency!\n");
             if ($data->{PartyID}) {
                 message TF("[AdventureAgency] Party ID: %s\n", $data->{PartyID});
             }               
         } else {
             warning T("[AdventureAgency] Party creation failed.\n");
-            if ($data && $data->{Message}) {
+            if ($data->{Message}) {
                 message TF("[AdventureAgency] Server message: %s\n", $data->{Message});
             }
         }
@@ -265,12 +265,13 @@ sub deleteParty {
     );
 
     if ($resp->is_success) {
-        my $data = decode_json($resp->content);
-        if ($data && $data->{Type} == 1) {
+        my $data = eval { decode_json($resp->content) };
+        $data = {} unless ref $data eq 'HASH';
+        if (($data->{Type} // 0) == 1) {
             message TF("[AdventureAgency] Party deleted successfully!\n");  
         } else {
-            message TF("[AdventureAgency] Party deletion response: %s\n", $body);
-            if ($data && $data->{Message}) {
+            warning T("[AdventureAgency] Party deletion failed.\n");
+            if ($data->{Message}) {
                 message TF("[AdventureAgency] Server message: %s\n", $data->{Message});
             }
         }

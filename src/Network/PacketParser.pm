@@ -555,8 +555,8 @@ sub parseChat {
 }
 
 sub reconstructChat {
-	my ($self, $args) = @_;
-	$args->{message} = stringToBytes($char->{name}) . ' : ' . stringToBytes($args->{message});
+	my ($self, $args, $bodyLimit) = @_;
+	$args->{message} = stringToBytes($char->{name}) . ' : ' . stringToBytes($args->{message}, $bodyLimit);
 }
 
 1;
