@@ -12,7 +12,7 @@
 /*!40101 SET @OLD_SQL_MODE=@@SQL_MODE, SQL_MODE='NO_AUTO_VALUE_ON_ZERO' */;
 
 # Dumping database structure for ragna4fun
-CREATE DATABASE IF NOT EXISTS `ragna4fun` /*!40100 DEFAULT CHARACTER SET latin1 */;
+CREATE DATABASE IF NOT EXISTS `ragna4fun` /*!40100 DEFAULT CHARACTER SET utf8mb4 */;
 USE `ragna4fun`;
 
 
@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS `hangman_comment` (
   `server` char(255) default NULL,
   `nick` char(255) default NULL,
   `comment` char(255) default NULL
-) ENGINE=MyISAM DEFAULT CHARSET=latin1 ROW_FORMAT=FIXED;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 ROW_FORMAT=FIXED;
 
 # Data exporting was unselected.
 
@@ -30,7 +30,7 @@ CREATE TABLE IF NOT EXISTS `hangman_comment` (
 CREATE TABLE IF NOT EXISTS `hangman_server` (
   `nick` char(50) NOT NULL,
   `points` int(10) NOT NULL
-) ENGINE=MyISAM DEFAULT CHARSET=latin1 ROW_FORMAT=FIXED;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 ROW_FORMAT=FIXED;
 
 # Data exporting was unselected.
 /*!40101 SET SQL_MODE=@OLD_SQL_MODE */;

@@ -164,7 +164,6 @@ our @EXPORT = (
 	setPartySkillTimer
 	setStatus
 	countCastOn
-	stripLanguageCode
 	switchConfigFile
 	updateDamageTables
 	update_npc_shop_cache
@@ -4120,28 +4119,6 @@ sub countCastOn {
 	 && isPartyAggroActorID($sourceID, $source)
 	) {
 		$target->{castOnByParty}++;
-	}
-}
-
-##
-# boolean stripLanguageCode(String* msg)
-# msg: a chat message, as sent by the RO server.
-# Returns: whether the language code was stripped.
-#
-# Strip the language code character from a chat message.
-sub stripLanguageCode {
-	my $r_msg = shift;
-	if ($masterServer->{chatLangCode}) {
-		if ($$r_msg =~ /^\|..(.*)/) {
-			$$r_msg = $1;
-			return 1;
-		} elsif ($$r_msg =~ /^(#main : \[.*\] )\|..(.*)/) {
-			$$r_msg = $1.$2;
-			return 1;
-		}
-		return 0;
-	} else {
-		return 0;
 	}
 }
 

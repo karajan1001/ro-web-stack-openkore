@@ -3279,7 +3279,6 @@ sub local_broadcast {
 	my ($self, $args) = @_;
 	my $message = bytesToString($args->{message});
 	my $color = uc(sprintf("%06x", $args->{color})); # hex code
-	stripLanguageCode(\$message);
 	chatLog("lb", "$message\n") if ($config{logLocalBroadcast});
 	message "$message\n", "schat";
 	Plugins::callHook('packet_localBroadcast', {
@@ -3646,7 +3645,6 @@ sub system_chat {
 	}
 	$message =~ s/\000//g; # remove null charachters
 	$message =~ s/^ +//g; $message =~ s/ +$//g; # remove whitespace in the beginning and the end of $message
-	stripLanguageCode(\$message);
 	my $parsed_msg = solveMessage($message);
 	chatLog("s", "$parsed_msg\n") if ($config{logSystemChat});
 	# Translation Comment: System/GM chat
@@ -7237,8 +7235,6 @@ sub guild_member_add {
 # 016F <subject>.60B <notice>.120B
 sub guild_notice {
 	my ($self, $args) = @_;
-	stripLanguageCode(\$args->{subject});
-	stripLanguageCode(\$args->{notice});
 	# don't show the huge guildmessage notice if there is none
 	# the client does something similar to this...
 	if ($args->{subject} || $args->{notice}) {
@@ -8795,7 +8791,6 @@ sub party_chat {
 	my ($chatMsgUser, $chatMsg) = $msg =~ /(.*?) : (.*)/;
 	$chatMsgUser =~ s/ $//;
 
-	stripLanguageCode(\$chatMsg);
 	my $parsed_msg = solveMessage($chatMsg);
 	# Type: String
 	my $chat = "$chatMsgUser : $parsed_msg";
@@ -10537,7 +10532,6 @@ sub special_item_obtain {
 	my $holder =  bytesToString($args->{holder});
 	my ($source_item_id, $source_name, $msg);
 
-	stripLanguageCode(\$holder);
 	if ($args->{type} == TYPE_BOXITEM) {
 		my $c = unpack 'c', $args->{etc};
 		my $unpack = ($c == 2) ?  'c/v' : 'c/V';
@@ -10560,7 +10554,6 @@ sub special_item_obtain {
 		@{$args}{qw(len monster_name)} = unpack 'c Z*', $args->{etc};
 		my $monster_name = bytesToString($args->{monster_name});
 		$source_name = $monster_name;
-		stripLanguageCode(\$monster_name);
 		chatLog("GM", "$holder has got $item_name from $monster_name\n") if ($config{logSystemChat});
 		$msg = TF("%s has got %s from %s.\n", $holder, $item_name, $monster_name);
 		message $msg, 'schat';
@@ -11874,7 +11867,6 @@ sub private_message {
 	# Type: String
 	my $privMsgUser = bytesToString($args->{privMsgUser});
 	my $privMsg = bytesToString($args->{privMsg});
-	stripLanguageCode(\$privMsg);
 	my $parsed_msg = solveMessage($privMsg);
 
 	if ($privMsgUser ne "" && binFind(\@privMsgUsers, $privMsgUser) eq "") {
@@ -12044,7 +12036,6 @@ sub self_chat {
 	# eAthena servers: it uses this packet for non-chat server messages.
 
 	if (defined $chatMsgUser) {
-		stripLanguageCode(\$chatMsg);
 		my $parsed_msg = solveMessage($chatMsg);
 		$message = $chatMsgUser . " : " . $parsed_msg;
 	}

@@ -247,22 +247,6 @@ sub loadDataFiles {
 		internalName => 'teleport_items.txt',
 		loader => [\&parseTeleportItems, \%teleport_items]);
 
-	# Add 'Old' table pack, if user set
-	if ( $sys{locale_compat} == 1) {
-		# Holder for new path
-		my @new_tables;
-		my $pathDelimiter = ($^O eq 'MSWin32') ? ';' : ':';
-		if ($options{tables}) {
-			foreach my $dir ( split($pathDelimiter, $options{tables}) ) {
-				push @new_tables, $dir . '/Old';
-			}
-		} else {
-			push @new_tables, 'tables/Old';
-		}
-		# now set up new path to table folder
-		Settings::setTablesFolders(@new_tables, Settings::getTablesFolders());
-	}
-
 	# Load all other tables
 	Settings::addTableFile('cities.txt',
 		internalName => 'cities.txt',

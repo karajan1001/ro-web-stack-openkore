@@ -43,7 +43,7 @@ sc: Enables / Disables this plugin
 sc [Config Num]: Enable the plugin and loads the specified config. Use 'scconflist' to get number.
 scconflist: Will list all the configs that have been loaded
 schelp: Displays this help message
-sctitle <text>: Set the title of the chat (sctitle "привет ")
+sctitle <text>: Set the title of the chat (sctitle "РїСЂРёРІРµС‚ ")
 sctitlesclear: Can be used to clear all titles when in swap mode
 scshowtitle: Will show the current title(s)
 scprefix <text>: Sets a prefix that is used for scroll mode (not swap)

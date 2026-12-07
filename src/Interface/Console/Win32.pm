@@ -37,9 +37,6 @@ use Text::Wrap;
 use Win32::Console;
 use Utils::Win32;
 use utf8;
-use Encode;
-use I18N qw(stringToBytes);
-use Translation qw(T);
 use Interface::Console::WindowControl;
 
 
@@ -79,7 +76,6 @@ sub initConsole {
 	$self->setWinDim();
 	
 	$self->{out_con}->Cursor(0, $self->{in_line});
-	$self->{codepage} = Win32::Console::OutputCP();
 	return $self;
 }
 
@@ -293,21 +289,9 @@ sub readEvents {
 				$self->{input_offset} = 0;
 				$self->{input_part} = '';
 #				print "\n";
-			#Other ASCII (+ ISO Latin-*)
-			} elsif ($event[5] >= 32 && $event[5] != 127 && $event[5] <= 255) {
-				my $char;
-				eval {
-					$char = Encode::decode("cp" . $self->{codepage}, chr($event[5]));
-				};
-				if ($@ =~ /^Unknown encoding/s) {
-					$self->errorDialog(T("Your Windows's default language is not supported by OpenKore.\n" .
-						"Please go to 'Start->Control Panel->Regional and language options' and set " .
-						"the Windows default language to English."));
-					exit 1;
-				} elsif ($@) {
-					die $@;
-				}
-
+			# Win32::Console supplies a single-byte key event.
+			} elsif ($event[5] >= 32 && $event[5] < 127) {
+				my $char = chr($event[5]);
 				if ($self->{in_pos} < length($self->{input_part})) {
 					$self->{out_con}->Scroll(
 						$self->{in_pos}, $self->{in_line}, $self->{right}, $self->{in_line},

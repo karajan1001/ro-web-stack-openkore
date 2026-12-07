@@ -1261,16 +1261,16 @@ sub parseROSlotsLUT {
 	my $r_hash = shift;
 	undef %{$r_hash};
 	my $ID;
-	open FILE, $file;
-	foreach (<FILE>) {
+	my $reader = Utils::TextReader->new($file, {process_includes => 0, hide_comments => 0});
+	until ($reader->eof()) {
+		my $line = $reader->readLine();
 		if (!$ID) {
-			($ID) = /(\d+)#/;
+			($ID) = $line =~ /(\d+)#/;
 		} else {
-			($$r_hash{$ID}) = /(\d+)#/;
+			($$r_hash{$ID}) = $line =~ /(\d+)#/;
 			undef $ID;
 		}
 	}
-	close FILE;
 	return 1;
 }
 
@@ -2062,9 +2062,10 @@ sub replacePortalLUT {
 		$new_line) = @_;
 	return 0 unless defined $new_line;
 
-	open my $fh, '<:utf8', $file or return 0;
-	my @lines = <$fh>;
-	close $fh;
+	return 0 unless -f $file;
+	my $reader = Utils::TextReader->new($file, {process_includes => 0, hide_comments => 0});
+	my @lines;
+	push @lines, $reader->readLine() until $reader->eof();
 	chomp @lines;
 
 	my $desired_normalized = $new_line;
@@ -2147,9 +2148,9 @@ sub updateNPCShopFile {
 	my $updated_line = join(',', $map, int($x), int($y), @serialized_items);
 	my @lines;
 
-	if (-f $file && open(my $fh, '<:utf8', $file)) {
-		@lines = <$fh>;
-		close $fh;
+	if (-f $file) {
+		my $reader = Utils::TextReader->new($file, {process_includes => 0, hide_comments => 0});
+		push @lines, $reader->readLine() until $reader->eof();
 	}
 
 	my @output;

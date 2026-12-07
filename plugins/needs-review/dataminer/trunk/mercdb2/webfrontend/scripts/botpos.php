@@ -58,7 +58,7 @@ echo "<html>";
 echo "<head>";
 echo "<title>Current Bot-Pos!</title>";
 echo "<link rel=\"stylesheet\" href=\"/css/style_default.css\" type=\"text/css\" />";
-echo "<META HTTP-EQUIV=\"content-type\" CONTENT=\"text/html; charset=iso-8859-1\">";
+echo "<META HTTP-EQUIV=\"content-type\" CONTENT=\"text/html; charset=utf-8\">";
 if($refresh!="-1")
 	echo "<META HTTP-EQUIV=\"refresh\" CONTENT=\"".$refresh."; URL=botpos.php\">";
 echo "</head>";

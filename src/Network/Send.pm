@@ -364,6 +364,10 @@ sub reconstruct_master_login {
 
 sub sendMasterLogin {
 	my ($self, $username, $password, $master_version, $version) = @_;
+	if (($masterServer->{masterLogin_packet} || $self->{packet_lut}{master_login} || '0064') eq '0064') {
+		$username = stringToBytes($username, 23);
+		$password = stringToBytes($password, 23);
+	}
 	my $msg;
 
 	if (
@@ -650,13 +654,11 @@ sub sendTalkText {
 sub parse_private_message {
 	my ($self, $args) = @_;
 	$args->{privMsg} = bytesToString($args->{privMsg});
-	Misc::stripLanguageCode(\$args->{privMsg});
 	$args->{privMsgUser} = bytesToString($args->{privMsgUser});
 }
 
 sub reconstruct_private_message {
 	my ($self, $args) = @_;
-	$args->{privMsg} = '|00' . $args->{privMsg} if $masterServer->{chatLangCode};
 	$args->{privMsg} = stringToBytes($args->{privMsg});
 	$args->{privMsgUser} = stringToBytes($args->{privMsgUser}, 23); # Z24 reserves one byte for NUL.
 }
@@ -1586,7 +1588,7 @@ sub rodex_open_write_mail {
 	my ($self, $name) = @_;
 	$self->sendToServer($self->reconstruct({
 		switch => 'rodex_open_write_mail',
-		name => stringToBytes($name),
+		name => stringToBytes($name, 23),
 	}));
 }
 
@@ -1594,7 +1596,7 @@ sub rodex_checkname {
 	my ($self, $name) = @_;
 	$self->sendToServer($self->reconstruct({
 		switch => 'rodex_checkname',
-		name => stringToBytes($name),
+		name => stringToBytes($name, 23),
 	}));
 }
 
@@ -1603,12 +1605,12 @@ sub rodex_checkname {
 sub rodex_send_mail {
 	my ($self) = @_;
 
-	my $title = stringToBytes($rodexWrite->{title}) . chr(0);
-	my $body = stringToBytes($rodexWrite->{body}) . chr(0);
+	my $title = stringToBytes($rodexWrite->{title}, 39) . chr(0);
+	my $body = stringToBytes($rodexWrite->{body}, 499) . chr(0);
 	my $pack = $self->reconstruct({
 		switch => 'rodex_send_mail',
-		receiver => $rodexWrite->{target}{name},
-		sender => stringToBytes($char->{name}),
+		receiver => stringToBytes($rodexWrite->{target}{name}, 23),
+		sender => stringToBytes($char->{name}, 23),
 		zeny1 => $rodexWrite->{zeny},
 		zeny2 => 0,
 		title_len => length $title,
@@ -3168,7 +3170,7 @@ sub sendBattlegroundChat {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'battleground_chat',
-		message => ($masterServer->{chatLangCode}) ? stringToBytes("|00" . $message) : stringToBytes($message),
+		message => stringToBytes($message),
 	}));
 
 	debug "Sent Battleground chat.\n", "sendPacket", 2;

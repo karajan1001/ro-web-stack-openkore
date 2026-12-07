@@ -97,8 +97,8 @@ sub rodex_send_mail {
 	my $body = stringToBytes($rodexWrite->{body});
 	my $pack = $self->reconstruct({
 		switch => 'rodex_send_mail',
-		receiver => $rodexWrite->{name},
-		sender => $char->{name},
+		receiver => stringToBytes($rodexWrite->{name}, 23),
+		sender => stringToBytes($char->{name}, 23),
 		zeny1 => $rodexWrite->{zeny},
 		zeny2 => 0,
 		title_len => length $title,

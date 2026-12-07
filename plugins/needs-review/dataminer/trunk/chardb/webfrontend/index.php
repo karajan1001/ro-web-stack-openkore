@@ -52,7 +52,7 @@ if(sizeof($var)){
 	echo "<head>";
 	echo "<title>Redirect</title>";
 	echo "<link rel=\"stylesheet\" href=\"/css/style_default.css\" type=\"text/css\" />";
-	echo "<META HTTP-EQUIV=\"content-type\" CONTENT=\"text/html; charset=iso-8859-1\">";
+	echo "<META HTTP-EQUIV=\"content-type\" CONTENT=\"text/html; charset=utf-8\">";
 	echo "<META HTTP-EQUIV=\"refresh\" CONTENT=\"1; URL=$url\">";
 	echo "</head>";
 	echo "<body>"; 

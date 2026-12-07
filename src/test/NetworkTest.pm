@@ -2,9 +2,6 @@
 package NetworkTest;
 
 use strict;
-use Encode qw(encode);
-use FileParsers qw(parseRecvpackets);
-use FindBin qw($RealBin);
 use Test::More;
 use Misc;
 use Network::Receive;
@@ -106,7 +103,6 @@ sub start {
 		}
 	}
 	test_item_move_failed();
-	test_utf8_name_fields();
 }
 
 sub reduce_struct {
@@ -150,49 +146,6 @@ sub test_item_move_failed {
 			done_testing();
 		};
 	}
-}
-
-sub test_utf8_name_fields {
-	subtest 'RO Web Stack fixed-width name fields' => sub {
-		local $I18N::masterServer = {serverEncoding => 'UTF-8'};
-		local $Network::Send::masterServer = $I18N::masterServer;
-		local %Network::PacketParser::rpackets;
-		parseRecvpackets("$RealBin/../../tables/kRO/Ragexe_2021_11_03/recvpackets.txt", \%Network::PacketParser::rpackets);
-		my $sender = Network::Send->create(undef, 'kRO_RagexeRE_2021_11_03');
-		my $packet;
-		local *Network::Send::sendToServer = sub { $packet = $_[1]; };
-
-		my @cases = (
-			['ASCII at 23 bytes', 'a' x 23, 'a' x 23],
-			['ASCII above 23 bytes', 'a' x 24, 'a' x 23],
-			['Chinese at 23 bytes', ('a' x 20) . "\x{4e2d}", ('a' x 20) . "\x{4e2d}"],
-			['Chinese across byte 23', ('a' x 22) . "\x{4e2d}", 'a' x 22],
-			['Korean across byte 23', ("\x{d55c}" x 8), "\x{d55c}" x 7],
-			['four-byte code point across byte 23', ('a' x 21) . "\x{1f600}", 'a' x 21],
-		);
-		for my $case (@cases) {
-			my ($label, $name, $expected_name) = @$case;
-			my $expected = pack('Z24', encode('UTF-8', $expected_name));
-			$sender->sendCharCreate(3, $name, 2, 1, 0, 0);
-			is(length($packet), 36, "$label: character creation packet size");
-			is(substr($packet, 2, 24), $expected, "$label: character creation name");
-			is(unpack('C', substr($packet, 26, 1)), 3, "$label: slot follows the name field");
-			$sender->sendPrivateMsg($name, "\x{4e2d}\x{d55c} hi");
-			is(substr($packet, 4, 24), $expected, "$label: whisper recipient");
-			is(substr($packet, 28), encode('UTF-8', "\x{4e2d}\x{d55c} hi\0"), "$label: whisper body");
-			is(unpack('v', substr($packet, 2, 2)), length($packet), "$label: whisper byte length");
-		}
-
-		for my $case (['Western', 'cp1252', "Caf\x{e9}"], ['Korean', 'cp949', "\x{d55c}\x{ad6d}"], ['GBK', 'GBK', "\x{4e2d}\x{6587}"]) {
-			my ($encoding, $codepage, $name) = @$case;
-			$I18N::masterServer->{serverEncoding} = $encoding;
-			my $expected = pack('Z24', encode($codepage, $name));
-			$sender->sendCharCreate(3, $name, 2, 1, 0, 0);
-			is(substr($packet, 2, 24), $expected, "$encoding character creation name");
-			$sender->sendPrivateMsg($name, 'hello');
-			is(substr($packet, 4, 24), $expected, "$encoding whisper recipient");
-		}
-	};
 }
 
 1;

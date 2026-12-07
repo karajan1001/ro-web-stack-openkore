@@ -58,7 +58,6 @@ XS_sources['PathFinding/PathFinding.xs'] = 'PathFinding/PathFinding.xs.cpp'
 sources += [
 	'Translation/filereader.cpp',
 	'Translation/translator.cpp',
-	'Translation/utils.cpp',
 	'Translation/Translation.xs.cpp'
 ]
 if win32:

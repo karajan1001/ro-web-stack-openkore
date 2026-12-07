@@ -18,9 +18,7 @@
 # should read <a href="http://www.joelonsoftware.com/articles/Unicode.html">this article
 # by Joel on Software</a>.
 #
-# If the text file is not valid UTF-8, then it will assume that the text file
-# is in the system's default encoding. If that isn't correct either, then an
-# exception will be thrown during reading.
+# Invalid UTF-8 raises an exception with the file and line number.
 #
 # This class is to be used as follows:
 # <pre class="example">
@@ -34,17 +32,9 @@
 package Utils::TextReader;
 
 use strict;
-use Encode;
+use Encode qw(decode FB_CROAK);
 use Translation qw( T TF );
 use Utils::Exceptions;
-
-my $supportsAutoConversion;
-eval {
-	$supportsAutoConversion = 0;
-	require Translation;
-	require Encode;
-	$supportsAutoConversion = defined(&Translation::getLocaleCharset);
-};
 
 ##
 # Utils::TextReader->new(String filename)
@@ -133,37 +123,16 @@ sub readLine {
 	my $line = <$handle>;
 	$self->{files}->[-1]->{line}++;
 
-	# Validate UTF-8.
-	{
-		use bytes;
-		if ($line !~ m/^(
-		     [\x09\x0A\x0D\x20-\x7E]            # ASCII
-		   | [\xC2-\xDF][\x80-\xBF]             # non-overlong 2-byte
-		   |  \xE0[\xA0-\xBF][\x80-\xBF]        # excluding overlongs
-		   | [\xE1-\xEC\xEE\xEF][\x80-\xBF]{2}  # straight 3-byte
-		   |  \xED[\x80-\x9F][\x80-\xBF]        # excluding surrogates
-		   |  \xF0[\x90-\xBF][\x80-\xBF]{2}     # planes 1-3
-		   | [\xF1-\xF3][\x80-\xBF]{3}          # planes 4-15
-		   |  \xF4[\x80-\x8F][\x80-\xBF]{2}     # plane 16
-		  )*$/x) {
-			if ($supportsAutoConversion) {
-				eval {
-					$line = Encode::decode(Translation::getLocaleCharset(),
-						$line, Encode::FB_CROAK);
-				};
-			}
-			if (!$supportsAutoConversion || $@) {
-				UTF8MalformedException->throw(
-					error => "Malformed UTF-8 data at line $self->{files}->[-1]->{line}.",
-					textfileline => $self->{files}->[-1]->{line},
-					textfile => $self->{files}->[-1]->{file},
-				);
-			}
-		}
+	my $text = eval { decode('UTF-8', $line, FB_CROAK) };
+	unless (defined $text && $text !~ /\0/) {
+		my $file = $self->{files}->[-1];
+		UTF8MalformedException->throw(
+			error => "Malformed UTF-8 data at line $file->{line}.",
+			textfileline => $file->{line},
+			textfile => $file->{file},
+		);
 	}
-
-	# Convert to string and remove UTF-8 BOM characters.
-	Encode::_utf8_on($line);
+	$line = $text;
 	$line =~ s/\x{FEFF}//g;
 
 	# Handle "!include".

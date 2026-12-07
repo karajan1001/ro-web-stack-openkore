@@ -202,10 +202,4 @@ sub TF {
 	return sprintf($message, @_);
 }
 
-##
-# String Translation::getLocaleCharset()
-#
-# Return the character set for the current system's locale.
-# The return value is guaranteed to be a valid character set name.
-
 1;

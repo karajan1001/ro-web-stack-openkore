@@ -548,7 +548,6 @@ sub parseChat {
 	if ($args->{message} =~ /^(.*?)\s{1,2}:\s{1,2}(.*)$/) {
 		$args->{name} = $1;
 		$args->{message} = $2;
-		Misc::stripLanguageCode(\$args->{message});
 	}
 	if (exists $args->{ID}) {
 		$args->{actor} = Actor::get($args->{ID});
@@ -557,7 +556,6 @@ sub parseChat {
 
 sub reconstructChat {
 	my ($self, $args) = @_;
-	$args->{message} = '|00' . $args->{message} if $masterServer->{chatLangCode};
 	$args->{message} = stringToBytes($char->{name}) . ' : ' . stringToBytes($args->{message});
 }
 

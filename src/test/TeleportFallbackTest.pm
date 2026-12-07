@@ -16,8 +16,8 @@ use AI::CoreLogic;
 sub start {
 	note('Starting ' . __PACKAGE__);
 	Skill::StaticInfo::parseSkillsDatabase_id2handle("$RealBin/../../tables/SKILL_id_handle.txt");
-	Skill::StaticInfo::parseSkillsDatabase_handle2name("$RealBin/../../tables/Old/skillnametable.txt");
-	Skill::StaticInfo::parseSPDatabase("$RealBin/../../tables/Old/skillssp.txt");
+	Skill::StaticInfo::parseSkillsDatabase_handle2name("$RealBin/../../tables/kRO/skillnametable.txt");
+	local $Skill::StaticInfo::sps{AL_TELEPORT} = [10, 9];
 
 	__PACKAGE__->new->run;
 }

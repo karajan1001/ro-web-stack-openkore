@@ -14,8 +14,6 @@ package Network::Send::kRO::RagexeRE_2016_07_06c;
 
 use strict;
 use base qw(Network::Send::kRO::RagexeRE_2016_04_14b);
-use Globals qw($char $rodexWrite);
-use I18N qw(stringToBytes);
 
 sub new {
 	my ($class) = @_;
@@ -93,25 +91,7 @@ sub new {
 	return $self;
 }
 
-sub rodex_send_mail {
-	my ($self) = @_;
-
-	my $title = stringToBytes($rodexWrite->{title});
-	my $body = stringToBytes($rodexWrite->{body});
-	my $pack = $self->reconstruct({
-		switch => 'rodex_send_mail',
-		receiver => $rodexWrite->{target}{name},
-		sender => $char->{name},
-		zeny1 => $rodexWrite->{zeny},
-		zeny2 => 0,
-		title_len => length $title,
-		body_len => length $body,
-		char_id => $rodexWrite->{target}{char_id},
-		title => $title,
-		body => $body,
-	});
-
-	$self->sendToServer($pack);
-}
+# 0A6E uses the common NUL-terminated RODEX format.
+*rodex_send_mail = \&Network::Send::rodex_send_mail;
 
 1;
