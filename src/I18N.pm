@@ -65,7 +65,7 @@ sub bytesToString {
 }
 
 ##
-# Bytes I18N::stringToBytes(String str)
+# Bytes I18N::stringToBytes(String str, [int utf8ByteLimit])
 # str: The string to convert.
 # Requires:
 #     defined($str)
@@ -74,10 +74,20 @@ sub bytesToString {
 #
 # Convert a String into a text encoding used by the RO server.
 # This function should be used before sending a string to the RO server.
+# With an explicit UTF-8 server encoding, an optional payload byte limit
+# shortens the result at a complete character boundary before packet packing.
 #
 # This symbol is exportable.
 sub stringToBytes {
-	return encode($masterServer->{serverEncoding} || "Western", $_[0]);
+	my ($string, $utf8ByteLimit) = @_;
+	my $encoding = $masterServer->{serverEncoding} || 'Western';
+	my $bytes = encode($encoding, $string);
+	if (defined $utf8ByteLimit && length($bytes) > $utf8ByteLimit
+		&& Encode::find_encoding($encoding)->name eq 'utf-8-strict') {
+		$utf8ByteLimit-- while substr($bytes, $utf8ByteLimit, 1) =~ /[\x80-\xBF]/;
+		return substr($bytes, 0, $utf8ByteLimit);
+	}
+	return $bytes;
 }
 
 ##

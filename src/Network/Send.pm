@@ -658,7 +658,7 @@ sub reconstruct_private_message {
 	my ($self, $args) = @_;
 	$args->{privMsg} = '|00' . $args->{privMsg} if $masterServer->{chatLangCode};
 	$args->{privMsg} = stringToBytes($args->{privMsg});
-	$args->{privMsgUser} = stringToBytes($args->{privMsgUser});
+	$args->{privMsgUser} = stringToBytes($args->{privMsgUser}, 23); # Z24 reserves one byte for NUL.
 }
 
 sub sendPrivateMsg {
@@ -2375,7 +2375,7 @@ sub sendCharCreate {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'char_create',
-		name => stringToBytes($name),
+		name => stringToBytes($name, 23), # The server consumes a NUL-terminated 24-byte name.
 		str => $str,
 		agi => $agi,
 		vit => $vit,
