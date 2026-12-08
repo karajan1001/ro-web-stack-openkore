@@ -467,7 +467,7 @@ sub sendQuitRequest {
 # 0x00f9,26,createparty,2
 sub sendPartyOrganize {
 	my ($self, $name) = @_;
-	my $msg = pack('v Z24', 0x00F9, stringToBytes($name));
+	my $msg = pack('v Z24', 0x00F9, stringToBytes($name, 23));
 	$self->sendToServer($msg);
 	debug "Sent Party Organize: $name\n", "sendPacket", 2;
 }
@@ -621,9 +621,9 @@ sub sendGuildRankChange { # change the title for a certain index, i would  guess
 # 0x0161,-1,guildchangepositioninfo,2
 sub sendGuildPositionInfo {
 	my ($self, $r_array) = @_;
-	my $msg = pack('v2', 0x0161, 4+44*@{$r_array});
+	my $msg = pack('v2', 0x0161, 4+40*@{$r_array});
 	for (my $i = 0; $i < @{$r_array}; $i++) {
-		$msg .= pack('v2 V4 a24', $r_array->[$i]{index}, $r_array->[$i]{permissions}, $r_array->[$i]{index}, $r_array->[$i]{tax}, stringToBytes($r_array->[$i]{title}));
+		$msg .= pack('V4 Z24', $r_array->[$i]{index}, $r_array->[$i]{permissions}, $r_array->[$i]{index}, $r_array->[$i]{tax}, stringToBytes($r_array->[$i]{title}, 23));
 		debug "Sent GuildPositionInfo: $r_array->[$i]{index}, $r_array->[$i]{permissions}, $r_array->[$i]{index}, $r_array->[$i]{tax}, ".stringToBytes($r_array->[$i]{title})."\n", "d_sendPacket", 2;
 	}
 	$self->sendToServer($msg);
@@ -776,7 +776,7 @@ sub sendGuildPositionInfo {
 sub sendPartyOrganize {
 	my ($self, $name, $share1, $share2) = @_;
 	# FIXME: what are shared with $share1 and $share2? experience? item? vice-versa?
-	my $msg = pack('v Z24 C2', 0x01E8, stringToBytes($name), $share1, $share2);
+	my $msg = pack('v Z24 C2', 0x01E8, stringToBytes($name, 23), $share1, $share2);
 	$self->sendToServer($msg);
 	debug "Sent Organize Party: $name\n", "sendPacket", 2;
 }

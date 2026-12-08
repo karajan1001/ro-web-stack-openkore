@@ -840,7 +840,7 @@ sub sendBuyBulkOpenShop {
 		len => $len,
 		limitZeny => $limitZeny,
 		result => $result,
-		storeName => $storeName,
+		storeName => stringToBytes($storeName, 79),
 		items => @items,
 	}));
 
@@ -1971,7 +1971,7 @@ sub sendPrivateAirshipRequest {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'private_airship_request',
-		map_name => stringToBytes($map_name),
+		map_name => stringToBytes($map_name, 15),
 		nameID => $nameID,
 	}));
 }
@@ -2062,11 +2062,9 @@ sub sendNPCBuySellList {
 sub sendIgnore {
 	my ($self, $name, $flag) = @_;
 
-	my $nameToBytes = stringToBytes($name);
-
 	$self->sendToServer($self->reconstruct({
 		switch => 'ignore_player',
-		name => $nameToBytes,
+		name => stringToBytes($name, 23),
 		flag => $flag,
 	}));
 
@@ -2099,7 +2097,7 @@ sub sendChatRoomCreate {
 		switch => 'chat_room_create',
 		limit => $limit,
 		public => $public,
-		password => stringToBytes($password),
+		password => stringToBytes($password, 7),
 		title => stringToBytes($title),
 	}));
 
@@ -2112,7 +2110,7 @@ sub sendChatRoomJoin {
 	$self->sendToServer($self->reconstruct({
 		switch => 'chat_room_join',
 		ID => $ID,
-		password => stringToBytes($password),
+		password => stringToBytes($password, 7),
 	}));
 
 	debug "Sent Join Chat Room: ".getHex($ID).", $password\n", "sendPacket", 2;
@@ -2125,7 +2123,7 @@ sub sendChatRoomChange {
 		switch => 'chat_room_change',
 		limit => $limit,
 		public => $public,
-		password => stringToBytes($password),
+		password => stringToBytes($password, 7),
 		title => stringToBytes($title),
 	}));
 
@@ -2397,7 +2395,7 @@ sub sendCharDelete {
 	$self->sendToServer($self->reconstruct({
 		switch => 'char_delete',
 		charID => $charID,
-		email => stringToBytes($email),
+		email => stringToBytes($email, 40),
 	}));
 
 	debug "Sent Char Delete\n", "sendPacket", 2;
@@ -2431,7 +2429,7 @@ sub sendGuildBreak {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'guild_break',
-		guildName => stringToBytes($guildName),
+		guildName => stringToBytes($guildName, 4),
 	}));
 
 	debug "Sent Guild Break: $guildName\n", "sendPacket", 2;
@@ -2446,7 +2444,7 @@ sub sendWarpTele {
 		# 26 => Teleport (Respawn/Random)
 		# 27 => Open Warp
 		skillID => $skillID,
-		mapName => stringToBytes($map),
+		mapName => stringToBytes($map, 15),
 	}));
 
 	debug "Sent ". ($skillID == 26 ? "Teleport" : "Open Warp") . "\n", "sendPacket", 2
@@ -2509,7 +2507,7 @@ sub sendGuildLeave {
 		guildID => $guildID,
 		accountID => $accountID,
 		charID => $charID,
-		reason => stringToBytes($reason),
+		reason => stringToBytes($reason, 39),
 	}));
 
 	debug "Sent Guild Leave: $reason\n", "sendPacket";
@@ -2523,7 +2521,7 @@ sub sendGuildMemberKick {
 		guildID => $guildID,
 		charID => $charID,
 		accountID => $accountID,
-		reason => stringToBytes($reason),
+		reason => stringToBytes($reason, 39),
 	}));
 
 	debug "Sent Guild Kick: ".getHex($charID)."\n", "sendPacket";
@@ -2572,8 +2570,8 @@ sub sendGuildNotice {
 	$self->sendToServer($self->reconstruct({
 		switch => 'guild_notice',
 		guildID => $guildID,
-		name => stringToBytes($name),
-		notice => stringToBytes($notice),
+		name => stringToBytes($name, 59),
+		notice => stringToBytes($notice, 119),
 	}));
 
 	debug "Sent Change Guild Notice: $notice\n", "sendPacket", 2;
@@ -2772,7 +2770,7 @@ sub sendGMSummon {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'gm_summon_player',
-		playerName => stringToBytes($playerName),
+		playerName => stringToBytes($playerName, 24),
 	}));
 }
 
@@ -2807,7 +2805,7 @@ sub sendGMMonsterItem {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'gm_item_mob_create',
-		name => stringToBytes($name),
+		name => stringToBytes($name, 24),
 	}));
 }
 
@@ -2816,7 +2814,7 @@ sub sendGMMapMove {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'gm_move_to_map',
-		mapName => stringToBytes($name),
+		mapName => stringToBytes($name, 15),
 		x => $x,
 		y => $y,
 	}));
@@ -2879,7 +2877,7 @@ sub sendGMRemove {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'gm_remove',
-		playerName => stringToBytes($playerName),
+		playerName => stringToBytes($playerName, 24),
 	}));
 }
 
@@ -2888,7 +2886,7 @@ sub sendGMShift {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'gm_shift',
-		playerName => stringToBytes($playerName),
+		playerName => stringToBytes($playerName, 24),
 	}));
 }
 
@@ -2897,7 +2895,7 @@ sub sendGMRecall {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'gm_recall',
-		playerName => stringToBytes($playerName),
+		playerName => stringToBytes($playerName, 24),
 	}));
 }
 
@@ -2919,7 +2917,7 @@ sub sendOpenShop {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'shop_open',
-		title => stringToBytes($title),
+		title => stringToBytes($title, 79),
 		result => 1,
 		items => $items,
 	}));
@@ -3009,9 +3007,8 @@ sub sendMailSend {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'mail_send',
-		recipient => stringToBytes($receiver),
-		title => stringToBytes($title),
-		body_len => length $message > 255 ? 255 : length $message,
+		recipient => stringToBytes($receiver, 23),
+		title => stringToBytes($title, 39),
 		body => $message,
 	}));
 
@@ -3021,7 +3018,8 @@ sub sendMailSend {
 sub reconstruct_mail_send {
 	my ($self, $args) = @_;
 
-	$args->{body} = pack "Z" . $args->{body_len}, stringToBytes($args->{body});
+	$args->{body} = stringToBytes($args->{body}, 254) . chr(0);
+	$args->{body_len} = length($args->{body});
 }
 
 sub sendMailReturn {
@@ -3030,7 +3028,7 @@ sub sendMailReturn {
 	$self->sendToServer($self->reconstruct({
 		switch => 'mail_return',
 		mailID => $mailID,
-		sender => $sender,
+		sender => stringToBytes($sender, 23),
 	}));
 
 	debug "Sent return mail.\n", "sendPacket", 2;
@@ -3104,7 +3102,7 @@ sub sendAuctionItemSearch {
 	$self->sendToServer($self->reconstruct({
 		switch => 'auction_search',
 		price => $price,
-		search_string => stringToBytes($search_string),
+		search_string => stringToBytes($search_string, 23),
 		page => $page,
 
 		# type
@@ -3197,7 +3195,7 @@ sub sendSkillUseLocInfo {
 		ID => $ID,
 		x => $x,
 		y => $y,
-		info => $moreinfo
+		info => stringToBytes($moreinfo, 79)
 	}));
 
 	debug "Skill Use on Location: $ID, ($x, $y)\n", "sendPacket", 2;
@@ -3208,7 +3206,7 @@ sub sendGMGiveMannerByName {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'manner_by_name',
-		playerName => stringToBytes($playerName),
+		playerName => stringToBytes($playerName, 23),
 	}));
 }
 
@@ -3217,7 +3215,7 @@ sub sendGMRequestStatus {
 
 	$self->sendToServer($self->reconstruct({
 		switch => 'gm_request_status',
-		playerName => stringToBytes($playerName),
+		playerName => stringToBytes($playerName, 23),
 	}));
 }
 

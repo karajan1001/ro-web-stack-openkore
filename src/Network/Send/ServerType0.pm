@@ -446,9 +446,9 @@ sub sendGuildRankChange {
 # 0x0161,-1,guildchangepositioninfo,2
 sub sendGuildPositionInfo {
 	my ($self, $r_array) = @_;
-	my $msg = pack('v2', 0x0161, 4+44*@{$r_array});
+	my $msg = pack('v2', 0x0161, 4+40*@{$r_array});
 	for (my $i = 0; $i < @{$r_array}; $i++) {
-		$msg .= pack('v2 V4 a24', $r_array->[$i]{index}, $r_array->[$i]{permissions}, $r_array->[$i]{index}, $r_array->[$i]{tax}, stringToBytes($r_array->[$i]{title}));
+		$msg .= pack('V4 Z24', $r_array->[$i]{index}, $r_array->[$i]{permissions}, $r_array->[$i]{index}, $r_array->[$i]{tax}, stringToBytes($r_array->[$i]{title}, 23));
 		debug "Sent GuildPositionInfo: $r_array->[$i]{index}, $r_array->[$i]{permissions}, $r_array->[$i]{index}, $r_array->[$i]{tax}, ".stringToBytes($r_array->[$i]{title})."\n", "d_sendPacket", 2;
 	}
 	$self->sendToServer($msg);
@@ -463,7 +463,7 @@ sub sendPartyOrganize {
 	# I think this is obsolete - which serverTypes still support this packet anyway?
 	# FIXME: what are shared with $share1 and $share2? experience? item? vice-versa?
 
-	my $msg = pack("C*", 0xE8, 0x01) . pack("Z24", stringToBytes($name)) . pack("C*", $share1, $share2);
+	my $msg = pack("C*", 0xE8, 0x01) . pack("Z24", stringToBytes($name, 23)) . pack("C*", $share1, $share2);
 
 	$self->sendToServer($msg);
 	debug "Sent Organize Party: $name\n", "sendPacket", 2;
