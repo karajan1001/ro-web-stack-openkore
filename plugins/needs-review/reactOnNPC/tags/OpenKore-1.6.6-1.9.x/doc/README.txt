@@ -23,7 +23,7 @@ You are now: Auto Guard
 You are now: Kaite
 Unknown #110009789: [Anti-bot System]
 : 10 WRONG ANSWERS WILL RESULT IN BAN!
-: 10 respostas erradas resultar„o em ban!
+: 10 respostas erradas resultar√£o em ban!
 : 10 respuestas equivocadas resultaran en ban!
 : Auto-continuing talking
 : ANSWER THIS CORRECTLY OR BANNED!

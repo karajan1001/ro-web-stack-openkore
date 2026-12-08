@@ -1,8 +1,8 @@
 <?php
 /**
- * Representa uma ação na lista de ações
+ * Representa uma aÃ§Ã£o na lista de aÃ§Ãµes
  *
- * Essa classe representa uma ação na lista de ações (ActionList, *.act)
+ * Essa classe representa uma aÃ§Ã£o na lista de aÃ§Ãµes (ActionList, *.act)
  *
  * @package    Action
  * @author     HwapX(aka Hacker_wap)
@@ -17,7 +17,7 @@ namespace RO\Action;
 use RO\Action\Frame;
 
 /**
- * Representa uma animação
+ * Representa uma animaÃ§Ã£o
  */
 
 class Action {
@@ -31,7 +31,7 @@ class Action {
 	}
 	
 	/**
-	 * Adiciona um frame á animação
+	 * Adiciona um frame Ã¡ animaÃ§Ã£o
 	 */
 	public function addFrame($frame) {
 		$this->frames[] = $frame;

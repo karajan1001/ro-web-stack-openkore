@@ -5,7 +5,7 @@ define('IMAGE_FLIP_HORIZONTAL', 2);
 define('IMAGE_FLIP_BOTH', 3);
 
 /**
- * FunÁ„o n„o implementada da GD
+ * Fun√ß√£o n√£o implementada da GD
  * @param $img Image resource
  * @param $mode Flip mode
  * @return bool

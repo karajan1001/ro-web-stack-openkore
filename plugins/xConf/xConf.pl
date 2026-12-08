@@ -29,6 +29,7 @@ use Plugins;
 use Globals;
 use Log qw(message error debug warning);
 use Misc qw(parseReload);
+use Utils::TextReader;
 
 Plugins::register('xConf', 'commands for change items_control, mon_control, pickupitems, priority', \&Unload, \&Unload);
 
@@ -193,13 +194,18 @@ my ($cmd, $args) = @_;
 	}
 }
 
+sub readControlLines {
+	my $reader = Utils::TextReader->new($_[0], {process_includes => 0, hide_comments => 0});
+	my @lines;
+	push @lines, $reader->readLine() until $reader->eof();
+	return @lines;
+}
+
 ## clear file leave only #lines, emptylines and all parameter.
 sub fileclear {
 	my ($file) = @_;
 	my $controlfile = Settings::getControlFilename($file);
-	open(FILE, "<:utf8", $controlfile);
-	my @lines = <FILE>;
-	close(FILE);
+	my @lines = readControlLines($controlfile);
 	chomp @lines;
 	my @newlines;
 	foreach (@lines) {
@@ -224,9 +230,7 @@ sub filesetall {
 		@value = split(/\s+/, $value);
 	}
 	
-	open(FILE, "<:utf8", $controlfile);	
-	my @lines = <FILE>;
-	close(FILE);
+	my @lines = readControlLines($controlfile);
 	chomp @lines;
 	
 	foreach my $line (@lines) {
@@ -251,9 +255,7 @@ sub filewrite {
 	my $controlfile = Settings::getControlFilename($file);
 	debug "sub WRITE = FILE: $file\nKEY: $key\nVALUE: $value\nNAME: $name\nOLDVALUE: $oldval\nREALKEY: $realKey";
 
-	open(FILE, "<:encoding(UTF-8)", $controlfile);
-	my @lines = <FILE>;
-	close(FILE);
+	my @lines = readControlLines($controlfile);
 	chomp @lines;
 
 	my $used = 0;
@@ -356,12 +358,7 @@ sub _bulk_write_control_entries {
 	my $controlfile = Settings::getControlFilename($file);
 	debug "[xConf] bulk write file: $controlfile\n";
 
-	open(my $fh, "<:encoding(UTF-8)", $controlfile) or do {
-		warning "[xConf] Unable to open $controlfile for reading: $!\n";
-		return;
-	};
-	my @lines = <$fh>;
-	close($fh);
+	my @lines = readControlLines($controlfile);
 	chomp @lines;
 
 	my @new_lines;
@@ -411,15 +408,10 @@ sub priconf {
 		return;
 	}
 	my $controlfile = Settings::getControlFilename('priority.txt');
-	open(my $file,"<:utf8",$controlfile);
-	my @lines;
-	while (my $tmp = <$file>) {
-		push @lines, $tmp if ($tmp =~ /^#/ or $tmp =~ /^!/);
-	}
+	my @lines = grep { /^#|^!/ } readControlLines($controlfile);
 	push @lines, "\n";
 	foreach (@mobs) { push @lines, $_."\n" }
-	close($file);
-	open($file,">:utf8",$controlfile);
+	open(my $file,">:utf8",$controlfile);
 	print $file @lines;
 	close($file);
 	parseReload("priority.txt");

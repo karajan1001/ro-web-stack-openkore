@@ -103,7 +103,7 @@ class Sprite {
 	}
 	
 	/**
-	 * Imprime a imagem no buffer padrão setando também o header
+	 * Imprime a imagem no buffer padrÃ£o setando tambÃ©m o header
 	 */
 	public function show() {
 		$img = $this->createImage();

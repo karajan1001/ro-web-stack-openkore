@@ -14,7 +14,7 @@
 				</td>
 			</tr>
 			<tr>
-				<td>Usu·rio: </td>
+				<td>Usu√°rio: </td>
 				<td>
 					<input type="text" name="user" maxlength="50" />
 				</td>

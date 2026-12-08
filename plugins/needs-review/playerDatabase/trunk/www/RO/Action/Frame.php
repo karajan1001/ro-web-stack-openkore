@@ -1,8 +1,8 @@
 <?php
 /**
- * Representa um frame da ação
+ * Representa um frame da aÃ§Ã£o
  *
- * Essa classe representa um frame de uma ação
+ * Essa classe representa um frame de uma aÃ§Ã£o
  *
  * @package    Frame
  * @author     HwapX(aka Hacker_wap)

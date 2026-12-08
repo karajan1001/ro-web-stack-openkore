@@ -398,7 +398,7 @@
 		}
 		
 		/*
-		TUDO ISSO SER¡ PASSADO PARA O gerarnomeequipamentos.php
+		TUDO ISSO SER√Å PASSADO PARA O gerarnomeequipamentos.php
 		function showEq($queryUnlimited) {
 			$queryLimited = $queryUnlimited;
 			$result = self::searchPlayerLimited($queryLimited);

@@ -12349,7 +12349,7 @@ Weight: ^7777771^000000
 #
 2638#
 A incense bag which is carried to avoid bad things.
-STR +1, LUK £´ 1
+STR +1, LUK Ôºã 1
 Class: ^777777Accessory^000000
 Defense: ^7777770^000000     Weight: ^77777710^000000
 Required Level: ^777777NA^000000
@@ -14350,7 +14350,7 @@ Class: ^777777Card^000000
 Slot: ^777777Accessory^000000
 Weight: ^7777771^000000
 #
-// ------§—mobile item -------
+// ------„Ö°mobile item -------
 2511#
 A manteau which is worn by soldier skeletons.
 Class: ^777777Garment^000000    Defense: ^7777771^000000
@@ -14403,7 +14403,7 @@ Weight: ^7777771^000000
 Weight: ^7777771^000000
 #
 7334#
-'We°Øre on our way now, soon we will venture to the desert in high spirits...' - The Second Man
+'We‚Äôre on our way now, soon we will venture to the desert in high spirits...' - The Second Man
 Weight: ^7777771^000000
 #
 7335#
@@ -14411,7 +14411,7 @@ Weight: ^7777771^000000
 Weight: ^7777771^000000
 #
 7336#
-'We ventured just North of the giant beautiful Jolnir flower...and that°Øs where our journey began...' - The Fourth Man
+'We ventured just North of the giant beautiful Jolnir flower...and that‚Äôs where our journey began...' - The Fourth Man
 Weight: ^7777771^000000
 #
 7337#
@@ -17384,7 +17384,7 @@ random food item.
 ^FFFFFF ^000000
 Weight: ^77777720^000000
 #
-// -------------- √ﬂ∞°Ω∫≈≥øÎ æ∆¿Ã≈€ --------------
+// -------------- Ï∂îÍ∞ÄÏä§ÌÇ¨Ïö© ÏïÑÏù¥ÌÖú --------------
 1771#
 A throwing knife
 laced with toxin that
@@ -18402,7 +18402,7 @@ sublimely delicious.
 ^FFFFFF ^000000
 Weight: ^7777777^000000
 #
-// ------------ ø‰∏Æ¡¶¡∂ --------------
+// ------------ ÏöîÎ¶¨Ï†úÏ°∞ --------------
 
 7472#
 Level 1 Recipes

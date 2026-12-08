@@ -27,7 +27,7 @@ echo "<html>";
 echo "<head>";
 echo "<title>Control the bot!</title>";
 echo "<link rel=\"stylesheet\" href=\"/css/style_default.css\" type=\"text/css\" />";
-echo "<META HTTP-EQUIV=\"content-type\" CONTENT=\"text/html; charset=iso-8859-1\">";
+echo "<META HTTP-EQUIV=\"content-type\" CONTENT=\"text/html; charset=utf-8\">";
 echo "</head>";
 echo "<body>";
 

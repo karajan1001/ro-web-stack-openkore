@@ -8,17 +8,17 @@ CREATE TABLE `castle` (
   `breaks` tinyint(2) unsigned NOT NULL DEFAULT '0',
   PRIMARY KEY (`castle_id`),
   KEY `name` (`name`(48))
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Table structure for guild
 -- ----------------------------	
 CREATE TABLE `guild` (
   `guild_id` int(11) unsigned NOT NULL AUTO_INCREMENT,
-  `name` tinytext CHARACTER SET latin1 NOT NULL,
+  `name` tinytext CHARACTER SET utf8mb4 NOT NULL,
   `added` int(11) unsigned NOT NULL,
   PRIMARY KEY (`guild_id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Table structure for takeover
@@ -29,7 +29,7 @@ CREATE TABLE `takeover` (
   `castle_id` int(11) NOT NULL,
   `timestamp` int(12) unsigned NOT NULL,
   PRIMARY KEY (`takeover_id`)
-) ENGINE=MyISAM DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci;
+) ENGINE=MyISAM DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 -- ----------------------------
 -- Records 

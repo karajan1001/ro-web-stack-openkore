@@ -1,7 +1,7 @@
 <?php 
 /** 
- * A leitura de dados binarios no php È um tanto quanto estranha 
- * esta funÁ„o foi feita para simplificar a leitura 
+ * A leitura de dados binarios no php √© um tanto quanto estranha 
+ * esta fun√ß√£o foi feita para simplificar a leitura 
  *    resource = recurso/manipulador retornado por fopen 
  *    size = tamanho que sera lido 
  *    format = formato esperado 
@@ -20,10 +20,10 @@ function freadb($resource, $size, $format) {
 function loadSprite($fileName) { 
     $file = fopen($fileName, "rb");//http://in.php.net/manual/en/function.fopen.php 
     /* 
-    Leitura do cabeÁalho 
+    Leitura do cabe√ßalho 
         header 
             magic = assinatura do formato, valor esperado SP, tamanho 2 bytes 
-            version = vers„o do arquivo 
+            version = vers√£o do arquivo 
                 major = valor esperado ?, tamanho 1 byte 
                 minor = valor esperado ?, tamanho 1 byte 
             count = quantidade de imagens no arquivo, tamanho 1 byte 
@@ -42,13 +42,13 @@ function loadSprite($fileName) {
             size = tamanho dos dados da imagem comprimidos, tamanho 2 bytes 
             data = dados da imagem comprimidos, tamanho = size 
              
-                Os dados da imagem est„o comprimidos usando um algoritimo RLE customizado 
-                somente os bytes 0x00 s„o comprimidos 
+                Os dados da imagem est√£o comprimidos usando um algoritimo RLE customizado 
+                somente os bytes 0x00 s√£o comprimidos 
                 00 05 FC DA 
                 neste caso os dados reais seriam 
                 00 00 00 00 00 FC DA 
                  
-                Cada byte dos dados corresponde a uma posiÁ„o na paleta de cores 
+                Cada byte dos dados corresponde a uma posi√ß√£o na paleta de cores 
     */ 
     for($i = 0; $i < $sprite['header']['count']; $i++) { 
         $sprite['image'][$i]['width'] = freadb($file, 2, 'S'); 
@@ -59,7 +59,7 @@ function loadSprite($fileName) {
      
     /* 
     Carrego a peleta de cores 
-        palette = array de 256 posiÁıes com todas as cores usadas nas imagens 
+        palette = array de 256 posi√ß√µes com todas as cores usadas nas imagens 
             r = nivel de cor vermelha 
             g = nivel de cor verde 			
             b = nivel de cor azul
@@ -73,9 +73,9 @@ function loadSprite($fileName) {
 } 
 
 /** 
- * Desenha a imagem e imprime ela na saida padr„o 
+ * Desenha a imagem e imprime ela na saida padr√£o 
  *    Sprite = estrutura retornada por loadSprite 
- *    id = posiÁ„o da imagem que sera desenhada 
+ *    id = posi√ß√£o da imagem que sera desenhada 
 **/ 
 function drawImage($sprite, $id) { 
     /* 
@@ -84,7 +84,7 @@ function drawImage($sprite, $id) {
     if($id < 0 || $id >= $sprite['header']['count']) { 
         return(false); 
     } 
-    $image = &$sprite['image'][$id];//criaÁ„o de uma referencia para simplificar o acesso 
+    $image = &$sprite['image'][$id];//cria√ß√£o de uma referencia para simplificar o acesso 
     $img = imagecreatetruecolor($image['width'], $image['height']);//http://in.php.net/manual/en/function.imagecreatetruecolor.php 
 	imagecolortransparent($img, imagecolorallocatealpha($img, $sprite['palette'][0]['r'],
 														$sprite['palette'][0]['g'],
@@ -94,12 +94,12 @@ function drawImage($sprite, $id) {
     $p = 0;
     while($i < $image['size']) { 
         /* 
-        image->data È essencialmente uma string ent„o pegamos o caractere da posiÁ„o e usamos a funÁ„o ord para pegar o seu valor ascii 
+        image->data √© essencialmente uma string ent√£o pegamos o caractere da posi√ß√£o e usamos a fun√ß√£o ord para pegar o seu valor ascii 
         */ 
         $b = ord($image['data'][$i]);//http://in.php.net/manual/en/function.ord.php 
         if($b == 0) { 
             /* 
-            Tratamento dos bytes 00 que est„o comprimidos com RLE 
+            Tratamento dos bytes 00 que est√£o comprimidos com RLE 
             */ 
             $i++; 
             $dest = $p + ord($image['data'][$i]); 

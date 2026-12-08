@@ -27,12 +27,12 @@ function nameGeneratingEquipment($item_id, $slot1, $slot2, $slot3, $slot4, $refi
 			// slot2 -> Element of weapon	|	slot4 -> Force Weapon
 			
 				$textElement = array(0 => ' ', 1 => 'Glacial', 2 => 'Mineral', 3 => 'Flamejante', 4 => 'Trovejante'); // Array with the names of the elements weapon (msgstringtable.txt line 451 ~ 455)
-				$textForce = array(1 => 'Forte', 2 => 'Muito Forte', 3 => 'FortÌssima'); // Array with the names of the forces weapon (msgstringtable.txt line 460 ~ 462)
+				$textForce = array(1 => 'Forte', 2 => 'Muito Forte', 3 => 'Fort√≠ssima'); // Array with the names of the forces weapon (msgstringtable.txt line 460 ~ 462)
 				$query = mysql_fetch_object(mysql_query('SELECT * FROM `list_id_nick` WHERE `id` = ' . $slot3));
 				
 				$slotText = $textElement[$slot2] . ' ' . $textForce[$slot4] . ' <font color="#564f9c">' . $query->nick . '</font>';
 			} else {
-				$textRate = array(1 => '', 2 => ' Bi', 3 => ' Trip', 4 => ' Qu·d');	// Array with the names of the repetition the cards (msgstringtable.txt line 447 ~ 449)
+				$textRate = array(1 => '', 2 => ' Bi', 3 => ' Trip', 4 => ' Qu√°d');	// Array with the names of the repetition the cards (msgstringtable.txt line 447 ~ 449)
 				$cardRead = array();												// Array that will store the cards that have already been added to the $slotText, not to repeat them
 				$rate = array_count_values($slotArray);								// Array that returns the frequency of times each term appears in $cardArray
 

@@ -17,17 +17,17 @@ use RO\Drawing\Character;
 //exit;
 
 
-// TODO: Na hora, implementar POST para receber os ID's dos arquivos que serão usados
+// TODO: Na hora, implementar POST para receber os ID's dos arquivos que serÃ£o usados
 $head = new Item("files/head.act", "files/head.spr");
 $body = new Item("files/body.act", "files/body.spr");
-$item1 = new Item("files/¿©_´Ã¾îÁøÆÛ¸ÓÅÍ.act", "files/¿©_´Ã¾îÁøÆÛ¸ÓÅÍ.spr");
-$item2 = new Item("files/¿©_´ÑÀÚÀÇµÎ·ç¸¶¸®.act", "files/¿©_´ÑÀÚÀÇµÎ·ç¸¶¸®.spr");
-$item3 = new Item("files/¿©_´õºí·ùÀÎÇü¸ðÀÚ.act", "files/¿©_´õºí·ùÀÎÇü¸ðÀÚ.spr");
-$item4 = new Item("files/¿©_´ÞÄÞÇÑ»çÅÁ.act", "files/¿©_´ÞÄÞÇÑ»çÅÁ.spr");
-$item5 = new Item("files/¿©_¸Ó¸®¿¡¹ÚÈù³ª»ç.act", "files/¿©_¸Ó¸®¿¡¹ÚÈù³ª»ç.spr");
-$item6 = new Item("files/¿©_¸¶½ºÅ©.act", "files/¿©_¸¶½ºÅ©.spr");
-$item7 = new Item("files/¿©_¼±±Û·¡½º.act", "files/¿©_¼±±Û·¡½º.spr");
-$item8 = new Item("files/È­ÀÌÆ®½º¹Ì½º_³².act","files/È­ÀÌÆ®½º¹Ì½º_³².spr"); // item visual
+$item1 = new Item("files/ì—¬_ëŠ˜ì–´ì§„í¼ë¨¸í„°.act", "files/ì—¬_ëŠ˜ì–´ì§„í¼ë¨¸í„°.spr");
+$item2 = new Item("files/ì—¬_ë‹Œìžì˜ë‘ë£¨ë§ˆë¦¬.act", "files/ì—¬_ë‹Œìžì˜ë‘ë£¨ë§ˆë¦¬.spr");
+$item3 = new Item("files/ì—¬_ë”ë¸”ë¥˜ì¸í˜•ëª¨ìž.act", "files/ì—¬_ë”ë¸”ë¥˜ì¸í˜•ëª¨ìž.spr");
+$item4 = new Item("files/ì—¬_ë‹¬ì½¤í•œì‚¬íƒ•.act", "files/ì—¬_ë‹¬ì½¤í•œì‚¬íƒ•.spr");
+$item5 = new Item("files/ì—¬_ë¨¸ë¦¬ì—ë°•ížŒë‚˜ì‚¬.act", "files/ì—¬_ë¨¸ë¦¬ì—ë°•ížŒë‚˜ì‚¬.spr");
+$item6 = new Item("files/ì—¬_ë§ˆìŠ¤í¬.act", "files/ì—¬_ë§ˆìŠ¤í¬.spr");
+$item7 = new Item("files/ì—¬_ì„ ê¸€ëž˜ìŠ¤.act", "files/ì—¬_ì„ ê¸€ëž˜ìŠ¤.spr");
+$item8 = new Item("files/í™”ì´íŠ¸ìŠ¤ë¯¸ìŠ¤_ë‚¨.act","files/í™”ì´íŠ¸ìŠ¤ë¯¸ìŠ¤_ë‚¨.spr"); // item visual
 $char = new Character($body, $head);
 $char->setShield($item7);
 $char->setWeapon($item6);

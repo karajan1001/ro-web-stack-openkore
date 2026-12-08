@@ -3,7 +3,7 @@
 		<table width="250" cellpadding="1" cellspacing="3">	
 		<TR> <TH COLSPAN=2>BroPLayer!</TH> </TR>
 			<tr>
-				<td>Usu·rio: </td>
+				<td>Usu√°rio: </td>
 				<td>
 					<input type="text" name="user" maxlength="50" />
 				</td>

@@ -1,8 +1,8 @@
 <?php
 /**
- * Lê os arquivos ActionList (*.act)
+ * LÃª os arquivos ActionList (*.act)
  *
- * Essa classe cuida da leitura dos arquivos que contem dados das animações (*.act)
+ * Essa classe cuida da leitura dos arquivos que contem dados das animaÃ§Ãµes (*.act)
  *
  * @package    ActionList
  * @author     HwapX(aka Hacker_wap)
@@ -31,7 +31,7 @@ class ActionListFile implements ActionList {
 	private $delays;
 	
 	/**
-	 * Cria o objeto e caso o nome do arquivo sejá infomado faz a chamada do metodo load
+	 * Cria o objeto e caso o nome do arquivo sejÃ¡ infomado faz a chamada do metodo load
 	 * @param $fileName
 	 */
 	function __construct($fileName) {
@@ -57,7 +57,7 @@ class ActionListFile implements ActionList {
 			throw new \UnexpectedValueException("Invalid magic header, found ({$header['magic']}) expected ({self->MAGIC})");
 		}
 		
-		//Navega pelo arquivo e faz a leitura de todas as animações
+		//Navega pelo arquivo e faz a leitura de todas as animaÃ§Ãµes
 		for($a = 0; $a < $header['count']; ++$a) {
 			$action = new Action();
 
@@ -126,7 +126,7 @@ class ActionListFile implements ActionList {
 	}
 	
 	/**
-	 * Retorna a quantidade de ações/animações do arquivo.
+	 * Retorna a quantidade de aÃ§Ãµes/animaÃ§Ãµes do arquivo.
 	 * @return int
 	 */
 	function getCount() {
@@ -134,7 +134,7 @@ class ActionListFile implements ActionList {
 	}
 
 	/**
-	 * Retorna uma ação/animação lida do arquivo.
+	 * Retorna uma aÃ§Ã£o/animaÃ§Ã£o lida do arquivo.
 	 * @param $index
 	 * @return Action
 	 */
@@ -143,7 +143,7 @@ class ActionListFile implements ActionList {
 	}
 	
 	/**
-	 * Retorna a versão do arquivo.
+	 * Retorna a versÃ£o do arquivo.
 	 * @return float
 	 */
 	function getVersion() {

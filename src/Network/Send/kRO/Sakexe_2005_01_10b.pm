@@ -69,6 +69,11 @@ sub new {
 	return $self;
 }
 
+sub reconstruct_public_chat {
+	my ($self, $args) = @_;
+	$self->reconstructChat($args, 253); # 00F3 packs the body with a trailing NUL.
+}
+
 1;
 
 =pod

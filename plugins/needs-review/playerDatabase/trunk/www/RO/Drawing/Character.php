@@ -24,9 +24,9 @@ class Character {
 	}
 
 	/**
-	 * Imprime um frame da animação do personagem
-	 * @param $action_index animação desejada
-	 * @param $frame_index frame da animação
+	 * Imprime um frame da animaÃ§Ã£o do personagem
+	 * @param $action_index animaÃ§Ã£o desejada
+	 * @param $frame_index frame da animaÃ§Ã£o
 	 */
 	public function output($action_index, $frame_index, $filename = "") {
 		$center_x = $this->width / 2;
@@ -42,7 +42,7 @@ class Character {
 		//Pega o frame do corpo
 		$body = $this->body->getActionList()->getAction($action_index)->getFrame($frame_index);
 		
-		//e os sprites que compõem ele
+		//e os sprites que compÃµem ele
 		$sprites = $body->getSprites();
 		
 		// desenha o corpo
@@ -72,7 +72,7 @@ class Character {
 			imagedestroy($tmp_img);
 		}
 		
-		//desenha todas as outras partes que compõem o personagem
+		//desenha todas as outras partes que compÃµem o personagem
 		foreach($this->parts as $part) {
 			$frame  = $part->getActionList()->getAction($action_index)->getFrame($frame_index);
 			$sprites = $frame->getSprites();

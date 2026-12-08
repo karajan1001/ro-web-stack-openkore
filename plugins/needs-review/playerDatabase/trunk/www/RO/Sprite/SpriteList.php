@@ -1,6 +1,6 @@
 <?php
 /**
- * Lê um arquivo de sprite (*.spr)
+ * LÃª um arquivo de sprite (*.spr)
  *
  * Essa classe cuida da leitura dos arquivos que armazenam os sprites (*.spr)
  *
@@ -115,7 +115,7 @@ class SpriteList {
 	}
 
 	/**
-	 * Retorna a versão do arquivo
+	 * Retorna a versÃ£o do arquivo
 	 * @return float
 	 */
 	function getVersion() {

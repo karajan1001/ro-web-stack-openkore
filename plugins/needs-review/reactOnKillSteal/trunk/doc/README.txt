@@ -2,7 +2,7 @@ AUTHOR: hakore
 Ported to 2.1 by Kissa2k
 Version 2.1
 
-Настройки плагина в config.txt:
+РќР°СЃС‚СЂРѕР№РєРё РїР»Р°РіРёРЅР° РІ config.txt:
 
     reactOnKillSteal (boolean flag)
     - enables/disables the plugin.

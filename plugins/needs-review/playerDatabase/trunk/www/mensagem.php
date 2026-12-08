@@ -1,11 +1,11 @@
 <?php
-	$mensagemDivAbaixo = 'Ragnarok Online © 2002-2008 Gravity Corp & Lee Myoungjin.<br>
-	Este site não é endossado ou afiliado a Gravity.';
+	$mensagemDivAbaixo = 'Ragnarok Online Â© 2002-2008 Gravity Corp & Lee Myoungjin.<br>
+	Este site nÃ£o Ã© endossado ou afiliado a Gravity.';
 
 	$mensagemDivEsquerda = '<br><img src="Images/gm.png"><br>
-				bROPlayer é um banco de dados dos players do Ragnarok, servidor bRO!<br>
-				Isso facilita a interação entre os jogadores, planejamento em WOE\'s (tanto no lado defensor quanto no lado atacante), busca de clã...!<br>
-				<i>Lembre-se: As informações sempre foram passiveis de serem recolhidas, criamos o site para que vocês possam acessar!</i><br>';
+				bROPlayer Ã© um banco de dados dos players do Ragnarok, servidor bRO!<br>
+				Isso facilita a interaÃ§Ã£o entre os jogadores, planejamento em WOE\'s (tanto no lado defensor quanto no lado atacante), busca de clÃ£...!<br>
+				<i>Lembre-se: As informaÃ§Ãµes sempre foram passiveis de serem recolhidas, criamos o site para que vocÃªs possam acessar!</i><br>';
 
 	class funcMensagem {
 

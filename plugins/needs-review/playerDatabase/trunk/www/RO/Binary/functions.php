@@ -1,9 +1,9 @@
 <?php
 /**
- * Lê dados binarios de um arquivo
+ * LÃª dados binarios de um arquivo
  *
- * A leitura de dados binarios no php é um tanto quanto estranha
- * esta função foi feita para simplificar a leitura
+ * A leitura de dados binarios no php Ã© um tanto quanto estranha
+ * esta funÃ§Ã£o foi feita para simplificar a leitura
  *	resource = recurso/manipulador retornado por fopen
  *	size = tamanho que sera lido
  *	format = formato esperado

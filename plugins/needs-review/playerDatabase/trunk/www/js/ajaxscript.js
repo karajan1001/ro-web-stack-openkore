@@ -90,7 +90,7 @@
 				clean(divTarget);
 				document.getElementById(divTarget).innerHTML = http_request.responseText;
 			} else {
-                alert('Houve um problema com a requisição');
+                alert('Houve um problema com a requisiÃ§Ã£o');
             }
         }
 	}

@@ -26,15 +26,15 @@ class Sprite {
 	}
 
 	/**
-	 * Seta a posição no eixo X
-	 * @param $value nova posição
+	 * Seta a posiÃ§Ã£o no eixo X
+	 * @param $value nova posiÃ§Ã£o
 	 */
 	public function setX($value) {
 		$this->x = $value;
 	}
 
 	/**
-	 * Retorna a posição no eixo X
+	 * Retorna a posiÃ§Ã£o no eixo X
 	 * @return int
 	 */
 	public function getX() {
@@ -42,15 +42,15 @@ class Sprite {
 	}
 
 	/**
-	 * Seta a posição no eixo Y
-	 * @param $value nova posição
+	 * Seta a posiÃ§Ã£o no eixo Y
+	 * @param $value nova posiÃ§Ã£o
 	 */
 	public function setY($value) {
 		$this->y = $value;
 	}
 	
 	/**
-	 * Retorna a posição no eixo Y
+	 * Retorna a posiÃ§Ã£o no eixo Y
 	 * @return int
 	 */
 	public function getY() {
@@ -58,7 +58,7 @@ class Sprite {
 	}
 
 	/**
-	 * Define se a imagem será espelhada horizontalmente
+	 * Define se a imagem serÃ¡ espelhada horizontalmente
 	 * @param $value bool
 	 */
 	public function setMirror($value) {
@@ -126,14 +126,14 @@ class Sprite {
 	}
 
 	/**
-	 * Seta o angulo de rotação da imagem
+	 * Seta o angulo de rotaÃ§Ã£o da imagem
 	 */
 	public function setRotation($value) {
 		$this->rotation = $value;
 	}
 
 	/**
-	 * Retorna o angulo de rotação da imagem
+	 * Retorna o angulo de rotaÃ§Ã£o da imagem
 	 */
 	public function getRotation() {
 		return $this->rotation;

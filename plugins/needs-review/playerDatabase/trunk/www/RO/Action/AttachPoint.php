@@ -31,28 +31,28 @@ class AttachPoint {
 	}
 
 	/**
-	 * Seta a posição no eixo  X
+	 * Seta a posiÃ§Ã£o no eixo  X
 	 */
 	public function setX($value) {
 		$this->x = $value;
 	}
 
 	/**
-	 * Retorna a posição no eixo X
+	 * Retorna a posiÃ§Ã£o no eixo X
 	 */
 	public function getX() {
 		return $this->x;
 	}
 
 	/**
-	 * Seta a posição no eixo  Y
+	 * Seta a posiÃ§Ã£o no eixo  Y
 	 */
 	public function setY($value) {
 		$this->y = $value;
 	}
 
 	/**
-	 * Retorna a posição no eixo Y
+	 * Retorna a posiÃ§Ã£o no eixo Y
 	 */
 	public function getY() {
 		return $this->y;

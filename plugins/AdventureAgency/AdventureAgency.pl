@@ -15,7 +15,6 @@ use Translation qw(T TF);
 use LWP::UserAgent;
 use HTTP::Request::Common qw(POST);
 use JSON::Tiny qw(decode_json encode_json);
-use Encode;
 use Data::Dumper;
 
 Plugins::register( "AdventureAgency", "Implements the Adventure Agency workflow on openkore.", \&unload );
@@ -226,19 +225,16 @@ sub createParty {
     );
 
     if ($resp->is_success) {
-       
-        my $body = Encode::encode('utf8', Encode::decode('latin1', $resp->content));
-       
-        my $data = eval { decode_json($body) };
-       
-        if ($data && $data->{Type} == 1) {
+        my $data = eval { decode_json($resp->content) };
+        $data = {} unless ref $data eq 'HASH';
+        if (($data->{Type} // 0) == 1) {
             message TF("[AdventureAgency] Party created successfully on Adventure Agency!\n");
             if ($data->{PartyID}) {
                 message TF("[AdventureAgency] Party ID: %s\n", $data->{PartyID});
             }               
         } else {
-            message TF("[AdventureAgency] Party creation response: %s\n", $body);
-            if ($data && $data->{Message}) {
+            warning T("[AdventureAgency] Party creation failed.\n");
+            if ($data->{Message}) {
                 message TF("[AdventureAgency] Server message: %s\n", $data->{Message});
             }
         }
@@ -269,13 +265,13 @@ sub deleteParty {
     );
 
     if ($resp->is_success) {
-        my $body = Encode::encode('utf8', Encode::decode('latin1', $resp->content));
-        my $data = eval { decode_json($body) };
-        if ($data && $data->{Type} == 1) {
+        my $data = eval { decode_json($resp->content) };
+        $data = {} unless ref $data eq 'HASH';
+        if (($data->{Type} // 0) == 1) {
             message TF("[AdventureAgency] Party deleted successfully!\n");  
         } else {
-            message TF("[AdventureAgency] Party deletion response: %s\n", $body);
-            if ($data && $data->{Message}) {
+            warning T("[AdventureAgency] Party deletion failed.\n");
+            if ($data->{Message}) {
                 message TF("[AdventureAgency] Server message: %s\n", $data->{Message});
             }
         }
@@ -330,8 +326,7 @@ sub listParties {
 			return;
 		}
 
-		my $body = Encode::encode('utf8', Encode::decode('latin1', $resp->content));
-		my $data = eval { decode_json($body) };
+		my $data = eval { decode_json($resp->content) };
 		if ($@) {
 			error TF("[AdventureAgency] JSON decode error on page %d: %s\n", $page, $@);
 			return;

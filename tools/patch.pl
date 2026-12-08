@@ -363,88 +363,12 @@ sub fix_unicode_file {
 }
 
 sub fix_unicode {
-	my ( $str ) = @_;
+	my $text = Encode::decode('UTF-8', $_[0], Encode::FB_CROAK | Encode::LEAVE_SRC);
+	die "NUL in patch text\n" if $text =~ /\0/;
 
-	# Regular expressions to match the full UTF-8 spec and the Hangul part of the UCS-2 part of UTF-16BE.
-	my $ascii = qr/[\x00-\x7E]/;
-	my $utf8  = qr/
-          [\x00-\x7E]                        # ASCII
-        | [\xC2-\xDF][\x80-\xBF]             # non-overlong 2-byte
-        |  \xE0[\xA0-\xBF][\x80-\xBF]        # excluding overlongs
-        | [\xE1-\xEC\xEE\xEF][\x80-\xBF]{2}  # straight 3-byte
-        |  \xED[\x80-\x9F][\x80-\xBF]        # excluding surrogates
-        |  \xF0[\x90-\xBF][\x80-\xBF]{2}     # planes 1-3
-        | [\xF1-\xF3][\x80-\xBF]{3}          # planes 4-15
-        |  \xF4[\x80-\x8F][\x80-\xBF]{2}     # plane 16
-    /x;
-	my $ucs2 = qr/
-          [\x7F-\xD7\xE0-\xFF][\x00-\xFF]    # 2-byte
-    /x;
-	my $ucs2_hangul = qr/
-          [\xAC-\xD7][\x00-\xFF]    # 2-byte
-    /x;
-	my $cp949 = qr/
-           \xA1\xA6   # Horizontal Ellipsis
-          |\xA1\xAE   # Single Turned Comma Quotation Mark
-          |\xA1\xAF   # Single Comma Quotation Mark
-          |\xA3\xC7   # Fullwidth Capital G
-          |\xA5\xB0   # Roman Numeral One
-          |\xA5\xB1   # Roman Numeral Two
-          |\xA5\xB2   # Roman Numeral Three
-          |\xA5\xB3   # Roman Numeral Four
-          |\xA5\xB4   # Roman Numeral Five
-    /x;
-	my $cp1252 = qr/
-          #[\xA0\B0\xBA\xC0-\xD6\xD9-\xDD\xE0-\xF6\xF9-\xFF] # commonly used diacriticals, this overlaps with Hangul (U+AC00 to U+D7A3)
-          [\x80-\xFF]
-    /x;
-	my $iso8859 = qr/
-          #[\xA0\B0\xBA\xC0-\xD6\xD9-\xDD\xE0-\xF6\xF9-\xFF] # commonly used diacriticals, this overlaps with Hangul (U+AC00 to U+D7A3)
-          [\xA0-\xFF]
-    /x;
-
-	# Eat the leading BOM, if any.
-	$str =~ s/^[\xFF\xFE]{2}//gos;
-
-	# Convert CRLF to just LF.
-	$str =~ s/\r\n/\n/gos;
-
-	# Convert bare CR to LF.
-	$str =~ s/\r/\n/gos;
-
-	$str = join "\n", map {
-
-		# Eat trailing whitespace.
-		s/\s+$//os;
-
-		# UCS-2 mode: Convert sequences of Hangul until we run out of them.
-		# This only triggers if there are at least two consecutive Hangul
-		# characters in the line, to avoid accidentally converting CP-1252
-		# data.
-		if ( /^$utf8*((?!$utf8)$ucs2_hangul*$utf8*)*(?!$utf8)$ucs2_hangul{2}/os ) {
-			my $out = '';
-			while ( /\G(?=.)($ascii*)($ucs2*)/gos ) {
-				$out .= Encode::encode( 'utf8', Encode::decode( 'UTF-8', "$1" ) . Encode::decode( 'UTF-16BE', "$2" ) );
-			}
-			$_ = $out;
-		}
-
-		# Windows Code Page 949 mode: Convert CP-949 until we run out of it.
-		# CP-949 is huge. Only a few characters are mapped.
-		# CP-949: ftp://ftp.unicode.org/Public/MAPPINGS/VENDORS/MICSFT/WindowsBestFit/bestfit949.txt
-		if ( /^$utf8*(?!$utf8)$cp949/os ) {
-			while ( s/(^$utf8*)(?!$utf8)($cp949+)/Encode::encode( 'utf8', Encode::decode( 'UTF-8', "$1" ) . Encode::decode( 'cp949', "$2" ) )/eos ) { }
-		}
-
-		# Windows Code Page 1252 mode: Convert CP-1252 until we run out of it.
-		if ( /^$utf8*(?!$utf8)$cp1252/os ) {
-			while ( s/(^$utf8*)(?!$utf8)($cp1252+)/Encode::encode( 'utf8', Encode::decode( 'UTF-8', "$1" ) . Encode::decode( 'cp1252', "$2" ) )/eos ) { }
-		}
-
-		$_;
-	} split "\n", $str;
-
-	Encode::decode( 'UTF-8', $str );
+	$text =~ s/^\x{FEFF}//;
+	$text =~ s/\r\n?/\n/g;
+	return join "\n", map { s/[\x09\x0B\x0C ]+$//; $_ } split "\n", $text;
 }
 
 sub get_options {

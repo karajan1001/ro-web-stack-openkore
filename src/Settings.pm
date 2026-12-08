@@ -53,6 +53,7 @@ use File::Path qw/make_path/;
 use File::Spec;
 use Translation qw(T TF);
 use Utils::ObjectList;
+use Utils::TextReader;
 use Utils::Exceptions;
 use List::MoreUtils qw( uniq );
 use Globals qw( %config @servers );
@@ -889,7 +890,8 @@ sub _processSysConfig {
 	my ($writeMode) = @_;
 	my ($f, @lines, %keysNotWritten);
 	my $sysFile = getSysFilename();
-	return if (!$sysFile || !open($f, "<:utf8", $sysFile));
+	return unless $sysFile && -f $sysFile;
+	my $reader = Utils::TextReader->new($sysFile, {process_includes => 0, hide_comments => 0});
 
 	if ($writeMode) {
 		foreach my $key (keys %sys) {
@@ -897,9 +899,9 @@ sub _processSysConfig {
 		}
 	}
 
-	while (!eof($f)) {
-		my ($line, $key, $val);
-		$line = <$f>;
+	until ($reader->eof()) {
+		my ($key, $val);
+		my $line = $reader->readLine();
 		$line =~ s/[\r\n]//g;
 
 		if ($line eq '' || $line =~ /^#/) {
@@ -920,8 +922,6 @@ sub _processSysConfig {
 			$sys{$key} = $val;
 		}
 	}
-	close $f;
-
 	if ($writeMode && open($f, ">:utf8", $sysFile)) {
 		foreach my $line (@lines) {
 			print $f "$line\n";

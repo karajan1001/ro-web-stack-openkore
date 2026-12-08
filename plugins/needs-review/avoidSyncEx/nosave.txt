@@ -12,12 +12,12 @@
 // |--------------------------------------------------------|
 // | Criado por: eA/brA Dev. Team                           |
 // |--------------------------------------------------------|
-// | Descrição: Configuração Mapflag que bloqueia           |
+// | DescriÃ§Ã£o: ConfiguraÃ§Ã£o Mapflag que bloqueia           |
 // | salvar ponto de retorno.                               |
 // |--------------------------------------------------------|
 // | Changelog:                                             |
-// | 1.0 Modificação [brAthena]                             |
-// | - Anotações                                            |
+// | 1.0 ModificaÃ§Ã£o [brAthena]                             |
+// | - AnotaÃ§Ãµes                                            |
 // \________________________________________________________/
 
 // Job Quests ====================

@@ -12,12 +12,12 @@ while(<$arq>) {
     chomp;
     my($n, $v) = /^(\d+)#(.+)#$/;
 	if ($n) {
-		say((&ren('data/sprite/¾Ç¼¼»ç¸®/³²/³²_' . $v . '.act','data/sprite/¾Ç¼¼»ç¸®/³²/M' . $n . '.act')) ? '[+] data/sprite/¾Ç¼¼»ç¸®/³²/³²_' . $v . ' was successfully renamed to data/sprite/¾Ç¼¼»ç¸®/³²/M' . $n : '[!] Error renaming file data/sprite/¾Ç¼¼»ç¸®/³²/³²_' . $v);
-		say((&ren('data/sprite/¾Ç¼¼»ç¸®/³²/³²_' . $v . '.spr','data/sprite/¾Ç¼¼»ç¸®/³²/M' . $n . '.spr')) ? '[+] data/sprite/¾Ç¼¼»ç¸®/³²/³²_' . $v . ' was successfully renamed to data/sprite/¾Ç¼¼»ç¸®/³²/M' . $n : '[!] Error renaming file data/sprite/¾Ç¼¼»ç¸®/³²/³²_' . $v);
-		say((&ren('data/sprite/¾Ç¼¼»ç¸®/¿©/¿©_' . $v . '.act','data/sprite/¾Ç¼¼»ç¸®/¿©/F' . $n . '.act')) ? '[+] data/sprite/¾Ç¼¼»ç¸®/¿©/¿©_' . $v . ' was successfully renamed to data/sprite/¾Ç¼¼»ç¸®/¿©/F' . $n : '[!] Error renaming file data/sprite/¾Ç¼¼»ç¸®/¿©/¿©_' . $v);
-		say((&ren('data/sprite/¾Ç¼¼»ç¸®/¿©/¿©_' . $v . '.spr','data/sprite/¾Ç¼¼»ç¸®/¿©/F' . $n . '.spr')) ? '[+] data/sprite/¾Ç¼¼»ç¸®/¿©/¿©_' . $v . ' was successfully renamed to data/sprite/¾Ç¼¼»ç¸®/¿©/F' . $n : '[!] Error renaming file data/sprite/¾Ç¼¼»ç¸®/¿©/¿©_' . $v);
-		say((&ren('data/sprite/¾ÆÀÌÅÛ/' . $v . '.act','data/sprite/¾ÆÀÌÅÛ/' . $n . '.act'))               ? '[+] data/sprite/¾ÆÀÌÅÛ/' . $v . ' was successfully renamed to data/sprite/¾ÆÀÌÅÛ/' . $n               : '[!] Error renaming file data/sprite/¾ÆÀÌÅÛ/' . $v);
-		say((&ren('data/sprite/¾ÆÀÌÅÛ/' . $v . '.spr','data/sprite/¾ÆÀÌÅÛ/' . $n . '.spr'))               ? '[+] data/sprite/¾ÆÀÌÅÛ/' . $v . ' was successfully renamed to data/sprite/¾ÆÀÌÅÛ/' . $n               : '[!] Error renaming file data/sprite/¾ÆÀÌÅÛ/' . $v);		
+		say((&ren('data/sprite/ì•…ì„¸ì‚¬ë¦¬/ë‚¨/ë‚¨_' . $v . '.act','data/sprite/ì•…ì„¸ì‚¬ë¦¬/ë‚¨/M' . $n . '.act')) ? '[+] data/sprite/ì•…ì„¸ì‚¬ë¦¬/ë‚¨/ë‚¨_' . $v . ' was successfully renamed to data/sprite/ì•…ì„¸ì‚¬ë¦¬/ë‚¨/M' . $n : '[!] Error renaming file data/sprite/ì•…ì„¸ì‚¬ë¦¬/ë‚¨/ë‚¨_' . $v);
+		say((&ren('data/sprite/ì•…ì„¸ì‚¬ë¦¬/ë‚¨/ë‚¨_' . $v . '.spr','data/sprite/ì•…ì„¸ì‚¬ë¦¬/ë‚¨/M' . $n . '.spr')) ? '[+] data/sprite/ì•…ì„¸ì‚¬ë¦¬/ë‚¨/ë‚¨_' . $v . ' was successfully renamed to data/sprite/ì•…ì„¸ì‚¬ë¦¬/ë‚¨/M' . $n : '[!] Error renaming file data/sprite/ì•…ì„¸ì‚¬ë¦¬/ë‚¨/ë‚¨_' . $v);
+		say((&ren('data/sprite/ì•…ì„¸ì‚¬ë¦¬/ì—¬/ì—¬_' . $v . '.act','data/sprite/ì•…ì„¸ì‚¬ë¦¬/ì—¬/F' . $n . '.act')) ? '[+] data/sprite/ì•…ì„¸ì‚¬ë¦¬/ì—¬/ì—¬_' . $v . ' was successfully renamed to data/sprite/ì•…ì„¸ì‚¬ë¦¬/ì—¬/F' . $n : '[!] Error renaming file data/sprite/ì•…ì„¸ì‚¬ë¦¬/ì—¬/ì—¬_' . $v);
+		say((&ren('data/sprite/ì•…ì„¸ì‚¬ë¦¬/ì—¬/ì—¬_' . $v . '.spr','data/sprite/ì•…ì„¸ì‚¬ë¦¬/ì—¬/F' . $n . '.spr')) ? '[+] data/sprite/ì•…ì„¸ì‚¬ë¦¬/ì—¬/ì—¬_' . $v . ' was successfully renamed to data/sprite/ì•…ì„¸ì‚¬ë¦¬/ì—¬/F' . $n : '[!] Error renaming file data/sprite/ì•…ì„¸ì‚¬ë¦¬/ì—¬/ì—¬_' . $v);
+		say((&ren('data/sprite/ì•„ì´í…œ/' . $v . '.act','data/sprite/ì•„ì´í…œ/' . $n . '.act'))               ? '[+] data/sprite/ì•„ì´í…œ/' . $v . ' was successfully renamed to data/sprite/ì•„ì´í…œ/' . $n               : '[!] Error renaming file data/sprite/ì•„ì´í…œ/' . $v);
+		say((&ren('data/sprite/ì•„ì´í…œ/' . $v . '.spr','data/sprite/ì•„ì´í…œ/' . $n . '.spr'))               ? '[+] data/sprite/ì•„ì´í…œ/' . $v . ' was successfully renamed to data/sprite/ì•„ì´í…œ/' . $n               : '[!] Error renaming file data/sprite/ì•„ì´í…œ/' . $v);		
 	}
 }
 

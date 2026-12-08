@@ -1089,7 +1089,6 @@ sub guild_chat {
 	$chat = bytesToString($args->{message});
 	if (($chatMsgUser, $chatMsg) = $chat =~ /(.*?)\s?: (.*)/) {
 		$chatMsgUser =~ s/ $//;
-		stripLanguageCode(\$chatMsg);
 		$parsed_msg = solveMessage($chatMsg);
 		$chat = "$chatMsgUser : $parsed_msg";
 	} else {
@@ -1174,7 +1173,6 @@ sub public_chat {
 		($chatMsgUser, $chatMsg) = split / : /, $message, 2;
 		$chatMsgUser =~ s/ $//;
 		$chatMsg =~ s/^ //;
-		stripLanguageCode(\$chatMsg);
 
 		$actor = Actor::get($args->{ID});
 		$dist = "unknown";

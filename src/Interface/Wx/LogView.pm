@@ -47,10 +47,6 @@ sub new {
 			if (DynaLoader::dl_find_symbol_anywhere('pango_font_description_new')) {
 				# wxGTK is linked to GTK 2
 				$platform = 'gtk2';
-				# GTK 2 will segfault if we try to use non-UTF 8 characters,
-				# so we need functions to convert them to UTF-8
-				$mod = 'use utf8; use Encode;';
-				eval $mod;
 			} else {
 				$platform = 'gtk1';
 			}
@@ -138,17 +134,6 @@ sub add {
 	my $revertStyle;
 
 	$self->Freeze;
-
-	if ($platform eq 'gtk2') {
-		my $utf8;
-		# Convert to UTF-8 so we don't segfault.
-		# Conversion to ISO-8859-1 will always succeed
-		foreach my $encoding ("EUC-KR", "EUCKR", "ISO-2022-KR", "ISO8859-1") {
-			$utf8 = eval { Encode::encode($encoding, $text) };
-			last if $utf8;
-		}
-		$text = Encode::encode_utf8($utf8);
-	}
 
 	if ($self->{styles}{$color}) {
 		$revertStyle = 1;

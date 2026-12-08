@@ -56,28 +56,11 @@ git clone https://github.com/OpenKore/openkore.git
 * Briefly explain what happened, take a screenhot & include the error message _(If available)_.
 * Please be advised any developers here are doing this on their free time. Please give some time for anyone to respond.
 
-## Status of botting on Official Servers
+## RO Web Stack server profiles
 
-| Server | Description | Protection | Status | Supporter |
-| --- | --- | --- | --- | --- |
-| [aRO Baphomet](https://www.gnjoy.asia/) | Asia RO | CheatDefender | Not working | N/A |
-| [bRO](https://playragnarokonlinebr.com/) | Brazil RO | EAC | Not working | N/A |
-| [cRO](https://ro.zhaouc.com/) | China RO | nProtect | Not working | N/A |
-| [euRO Prime](https://eu.4game.com/roprime/) | Europe RO | Frost Security | Not working | N/A |
-| [iRO Сhaos/Thor/Freya](http://renewal.playragnarok.com/) | International RO | EAC | Not working | N/A |
-| [idRO Classic](https://roclassic.gnjoy.id/) | Indonesia RO | nProtect | Not Working | N/A |
-| [idRO Yggdrasil](https://ro.gnjoy.id/) | Indonesia RO (Forever Love) | EAC | Not Working | N/A |
-| [jRO](https://ragnarokonline.gungho.jp/) | Japan RO | nProtect | Not working | N/A |
-| [kRO](http://ro.gnjoy.com/) | Korea RO | nProtect | Not working | N/A |
-| [kRO Zero](http://roz.gnjoy.com/) | Korea RO | nProtect | Not working | N/A |
-| [laRO](https://rola.maxion.gg/) | Latam (Landverse America) | Custom | Not working | N/A |
-| [ROla](https://www.gnjoylatam.com/) | Latam RO | nProtect | Not working | N/A |
-| [ruRO Prime](https://ru.4game.com/roprime/) | Russia RO | Frost Security | Not Working | ya4ept |
-| [tRO Chaos/Thor](https://ro.gnjoy.in.th/) | Thailand RO (Online) | nProtect | Not Working | N/A |
-| [tRO Classic](https://roc.gnjoy.in.th/) | Thailand RO (Classic) | nProtect | Not Working | N/A |
-| [tRO Baphomet](https://rolth.maxion.gg/) | Thailand (Landverse) | Custom | Not Working | N/A |
-| [tRO Baphomet](https://rolg.maxion.gg/) | Thailand (Landverse Genesis) | Custom | Not Working | N/A |
-| [twRO](https://ro.gnjoy.com.tw/) | Taiwan RO | CheatDefender | Not Working | N/A |
+Packet text and tables use UTF-8. The RO Web Stack release supplies the server
+profile and selects the dated kRO packet definitions and native lookup tables.
+For a standalone run, use the same assembled tables with `--tables`.
 
 ## Contributing
 

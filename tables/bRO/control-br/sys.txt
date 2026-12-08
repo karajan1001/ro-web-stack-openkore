@@ -7,10 +7,6 @@
 ###### Definições de Localização (para português do Brasil, use pt_br) ######
 locale
 
-###### Compatibilidade de Localização ######
-# Ativa a compatibilidade do Kore para utilizar as configurações da versão.
-locale_compat 0
-
 ###### Definições de Interface Wx ######
 wxHideConsole 1
 
